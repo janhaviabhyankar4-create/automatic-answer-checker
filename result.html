@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Exam Result{% endblock %}
+{% block content %}
+<section class="result-hero">
+<div class="eyebrow">ASSESSMENT SUMMARY</div>
+<h1>Your result</h1>
+<div class="score">{{ result.score }} <span>/ {{ result.total }}</span>
+</div>
+<p>Estimated score based on text similarity and key-term coverage.</p>
+</section>
+{% if details and details[0].webcam_status %}
+<section class="panel webcam-verification">
+<h2>Webcam verification</h2>
+{% if details[0].webcam_file %}
+<p><b>Status:</b> Verified — a verification snapshot was captured.</p>
+<img src="{{ url_for('static', filename=details[0].webcam_file.replace('static/', '')) }}" alt="Exam webcam verification snapshot" style="max-width:320px;width:100%;border-radius:10px;">
+{% else %}
+<p><b>Status:</b> {{ details[0].webcam_status|capitalize }}</p>
+{% endif %}
+</section>
+{% endif %}
+<section class="panel">
+<h2>Question-wise evaluation</h2>
+{% for d in details %}
+<article class="result-item">
+<div class="question-meta">
+<span>QUESTION {{ loop.index }}</span>
+<span>{{ d.awarded }} / {{ d.marks }} marks</span>
+</div>
+<h3>{{ d.question }}</h3>
+<p>
+<b>Your answer:</b> {{ d.student_answer or 'No answer provided.' }}</p>
+{% if d.handwriting_file %}
+<p><b>Uploaded handwriting:</b> <a href="{{ url_for('static', filename=d.handwriting_file.replace('static/', '')) }}" target="_blank">View submission</a></p>
+{% if d.handwriting_status == 'ocr_success' %}
+<p><b>Handwriting PDF/OCR:</b> Text extracted successfully and evaluated.</p>
+{% elif d.handwriting_status == 'ocr_failed' %}
+<p><b>Handwriting PDF/OCR:</b> Text could not be extracted. Please upload a clearer scan.</p>
+{% endif %}
+{% endif %}
+{% if d.plagiarism_matches %}
+<p><b>Copy-detection alert:</b> This answer is highly similar to a submission by
+{% for match in d.plagiarism_matches %}{{ match.username }} ({{ match.similarity }}%){% if not loop.last %}, {% endif %}{% endfor %}.</p>
+{% else %}
+<p class="muted small"><b>Copy detection:</b> No submission above the 85% similarity threshold was found.</p>
+{% endif %}
+<div class="progress">
+<span style="width: {{ d.similarity }}%">
+</span>
+</div>
+<p class="muted small">Similarity indicator: {{ d.similarity }}% · {{ d.feedback }}</p>
+</article>
+{% endfor %}
+<div class="actions">
+<a class="btn primary" href="{{ url_for('student_dashboard') if session.get('role') == 'student' else url_for('admin_dashboard') }}">Back to dashboard</a>
+</div>
+</section>
+<p class="disclaimer">Note: This is an educational prototype. Text similarity is an estimate and may not judge technical correctness or meaning as reliably as a human examiner.</p>
+{% endblock %}

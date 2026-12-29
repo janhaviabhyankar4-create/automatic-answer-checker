@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+<div class="page-heading">
+<div>
+<div class="eyebrow">STUDENT AREA</div>
+<h1>Your dashboard</h1>
+<p class="muted">Prepare and attempt your IT subjective assessment.</p>
+</div>
+</div>
+<section class="exam-callout">
+<div>
+<div class="eyebrow">AVAILABLE QUESTION BANK</div>
+<h2>{{ count }} IT questions</h2>
+<p>Each attempt includes 10 random questions plus all 5 MCQs.</p>
+<p class="muted small">Subjective questions are 5 marks each; MCQs are 2 marks each.</p>
+</div>
+<a class="btn primary" href="{{ url_for('exam') }}">Start examination →</a>
+</section>
+<section class="panel">
+<h2>Your previous results</h2>
+{% if results %}
+<div class="table-wrap">
+<table>
+<tr>
+<th>Attempt</th>
+<th>Score</th>
+<th>Date</th>
+<th>
+</th>
+</tr>
+{% for r in results %}
+<tr>
+<td>{{ loop.index }}</td>
+<td>{{ r.score }} / {{ r.total }}</td>
+<td>{{ r.created_at }}</td>
+<td>
+<a href="{{ url_for('result', result_id=r.id) }}">View</a>
+</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+{% else %}
+<p class="muted">You have not submitted an exam yet.</p>
+{% endif %}
+</section>
+{% endblock %}

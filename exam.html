@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Examination{% endblock %}
+{% block content %}
+<div class="page-heading">
+<div>
+<div class="eyebrow">IT ASSESSMENT</div>
+<h1>Examination</h1>
+<p class="muted">Answer 10 random questions and all 5 multiple-choice questions.</p>
+</div>
+<div class="timer-chip">{{ questions|length }} questions · {{ total_marks }} marks</div>
+</div>
+<section class="panel webcam-panel" id="webcamPanel">
+<div>
+<div class="eyebrow">WEBCAM MONITORING</div>
+<h2>Camera verification</h2>
+<p class="muted small" id="webcamStatus">Camera permission is required before you submit the exam.</p>
+</div>
+<div class="webcam-preview">
+<video id="examWebcam" autoplay muted playsinline></video>
+<canvas id="examWebcamCanvas" hidden></canvas>
+</div>
+<button class="btn secondary" type="button" id="enableWebcam">Enable webcam</button>
+</section>
+<form method="post" id="examForm" enctype="multipart/form-data">
+<input type="hidden" name="webcam_snapshot" id="webcamSnapshot">
+<div class="exam-list">
+{% for q in questions %}
+<article class="question-card">
+<div class="question-meta">
+<span>QUESTION {{ loop.index }}</span>
+<span>{{ q.category }} · {{ q.marks }} marks</span>
+</div>
+<h2>{{ q.question }}</h2>
+<input type="hidden" name="question_id" value="{{ q.id }}">
+{% if q.options %}
+{% set mcq_options = q.options|from_json %}
+<div class="mcq-options">
+{% for option in mcq_options %}
+<label class="mcq-option">
+<input type="radio" name="answer_{{ q.id }}" value="{{ option }}" required>
+<span>{{ option }}</span>
+</label>
+{% endfor %}
+</div>
+{% else %}
+<textarea name="answer_{{ q.id }}" rows="10" placeholder="Write or paste your complete answer here..." spellcheck="true">
+</textarea>
+<div class="word-count" data-for="answer_{{ q.id }}">0 words</div>
+<label class="upload-label" for="handwriting_{{ q.id }}">Or upload a handwritten answer (PNG, JPG, TIFF, BMP, PDF)</label>
+<input id="handwriting_{{ q.id }}" type="file" name="handwriting_{{ q.id }}" accept=".png,.jpg,.jpeg,.bmp,.tiff,.tif,.pdf,image/*,application/pdf">
+{% endif %}
+</article>
+{% endfor %}
+</div>
+<div class="submit-bar">
+<span class="muted small">Review your answers before submitting.</span>
+<button class="btn primary" type="submit" onclick="return confirm('Submit your examination now?')">Submit examination</button>
+</div>
+</form>
+{% endblock %}

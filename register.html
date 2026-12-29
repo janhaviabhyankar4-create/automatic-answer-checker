@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Register | AnswerCheck{% endblock %}
+{% block content %}
+<section class="form-card">
+<div class="eyebrow">CREATE YOUR ACCOUNT</div>
+<h1>Student registration</h1>
+<p class="muted">Register to take the IT subject assessment.</p>
+<form method="post">
+<label>Username</label>
+<input name="username" minlength="3" required placeholder="Choose a username">
+<label>Password</label>
+<input type="password" name="password" minlength="6" required placeholder="At least 6 characters">
+<button class="btn primary full">Create account</button>
+</form>
+<p class="form-foot">Already registered? <a href="{{ url_for('login') }}">Sign in</a>
+</p>
+</section>
+{% endblock %}

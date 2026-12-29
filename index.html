@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Welcome | AnswerCheck{% endblock %}
+{% block content %}
+<section class="hero">
+<div class="eyebrow">SMARTER SUBJECTIVE ASSESSMENT</div>
+<h1>Check knowledge.<br>
+<span>Not just keywords.</span>
+</h1>
+<p class="lead">A simple online examination platform for IT subjects, with automatic evaluation and instant result summaries.</p>
+<div class="actions">
+<a class="btn primary" href="{{ url_for('register') }}">Get started</a>
+<a class="btn secondary" href="{{ url_for('login') }}">Sign in</a>
+</div>
+<div class="hero-note">40 subjective questions + 5 MCQs · 15 questions per attempt · 60 marks</div>
+</section>
+<section class="feature-grid">
+<article class="feature">
+<b>01 / Admin</b>
+<h3>Manage questions</h3>
+<p>Add and maintain questions with expected answers and marks.</p>
+</article>
+<article class="feature">
+<b>02 / Student</b>
+<h3>Attempt exams</h3>
+<p>Answer descriptive IT questions in a focused exam interface.</p>
+</article>
+<article class="feature">
+<b>03 / Evaluation</b>
+<h3>Get feedback</h3>
+<p>Receive an estimated score using text similarity and keyword coverage.</p>
+</article>
+</section>
+{% endblock %}

@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="page-heading">
+<div>
+<div class="eyebrow">ADMINISTRATION</div>
+<h1>Dashboard</h1>
+<p class="muted">Manage the IT question bank and review student attempts.</p>
+</div>
+<div>
+<a class="btn primary" href="{{ url_for('add_question') }}">+ Add question</a>
+<a class="btn" href="{{ url_for('plagiarism_report') }}">Copy-detection report</a>
+</div>
+</div>
+{% if plagiarism_only %}
+<section class="panel">
+<h2>Plagiarism and copy-detection report</h2>
+{% if flagged_results %}
+<div class="table-wrap">
+<table>
+<tr><th>Student</th><th>Question</th><th>Similar submissions</th></tr>
+{% for alert in flagged_results %}
+<tr>
+<td>{{ alert.student }}</td>
+<td>{{ alert.question }}</td>
+<td>{% for match in alert.matches %}{{ match.username }} — {{ match.similarity }}%{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+{% else %}
+<p class="muted">No high-similarity submissions have been detected.</p>
+{% endif %}
+</section>
+{% else %}
+<div class="stat-row">
+<div class="stat">
+<strong>{{ questions|length }}</strong>
+<span>Questions</span>
+</div>
+<div class="stat">
+<strong>{{ results|length }}</strong>
+<span>Submitted exams</span>
+</div>
+<div class="stat">
+<strong>{{ webcam_verified_count }}</strong>
+<span>Webcam verified</span>
+</div>
+</div>
+<section class="panel">
+<h2>Question bank</h2>
+<div class="table-wrap">
+<table>
+<tr>
+<th>#</th>
+<th>Category</th>
+<th>Question</th>
+<th>Marks</th>
+<th>Action</th>
+</tr>
+{% for q in questions %}
+<tr>
+<td>{{ q.id }}</td>
+<td>{{ q.category }}</td>
+<td>{{ q.question }}</td>
+<td>{{ q.marks }}</td>
+<td>
+<form method="post" action="{{ url_for('delete_question', qid=q.id) }}" onsubmit="return confirm('Delete this question?')">
+<button class="text-danger">Delete</button>
+</form>
+</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+</section>
+<section class="panel">
+<h2>Recent results</h2>
+{% if results %}
+<div class="table-wrap">
+<table>
+<tr>
+<th>Student</th>
+<th>Score</th>
+<th>Date</th>
+</tr>
+{% for r in results %}
+<tr>
+<td>{{ r.username }}</td>
+<td>{{ r.score }} / {{ r.total }}</td>
+<td>{{ r.created_at }}</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+{% else %}
+<p class="muted">No exam submissions yet.</p>
+{% endif %}
+</section>
+<section class="panel">
+<h2>Copy-detection alerts</h2>
+{% if flagged_results %}
+<div class="table-wrap">
+<table>
+<tr><th>Student</th><th>Flagged questions</th></tr>
+{% for alert in flagged_results %}
+<tr>
+<td>{{ alert.username }}</td>
+<td>{% for item in alert.alerts %}{{ item.question }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+{% else %}
+<p class="muted">No high-similarity submissions detected.</p>
+{% endif %}
+</section>
+{% endif %}
+{% endblock %}

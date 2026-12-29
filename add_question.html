@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Add Question{% endblock %}
+{% block content %}
+<section class="form-card wide">
+<div class="eyebrow">QUESTION BANK</div>
+<h1>Add a question</h1>
+<form method="post">
+<label>IT category</label>
+<select name="category" required>
+{% for c in ['Programming Fundamentals','Data Structures','DBMS','Operating Systems','Computer Networks','Web Development','Cybersecurity','AI and Machine Learning'] %}
+<option>{{ c }}</option>
+{% endfor %}
+</select>
+<label>Question type</label>
+<select name="question_type" id="questionType">
+<option value="subjective">Subjective</option>
+<option value="mcq">MCQ</option>
+</select>
+<label>Question</label>
+<textarea name="question" rows="3" required placeholder="Enter the subjective question">
+</textarea>
+<div id="mcqOptions" style="display:none">
+<label>Four single-word options</label>
+<div class="mcq-option-fields">
+<input type="text" name="option_1" placeholder="Option 1">
+<input type="text" name="option_2" placeholder="Option 2">
+<input type="text" name="option_3" placeholder="Option 3">
+<input type="text" name="option_4" placeholder="Option 4">
+</div>
+</div>
+<label id="answerLabel">Expected / model answer</label>
+<textarea name="answer" rows="7" required placeholder="Enter a clear reference answer">
+</textarea>
+<div id="marksField">
+<label>Maximum marks (MCQs are fixed at 2 marks)</label>
+<input type="number" name="marks" value="5" min="1" max="20" required>
+</div>
+<div class="actions">
+<button class="btn primary">Save question</button>
+<a class="btn secondary" href="{{ url_for('admin_dashboard') }}">Cancel</a>
+</div>
+</form>
+</section>
+<script>
+document.getElementById('questionType').addEventListener('change', function () {
+  const mcq = this.value === 'mcq';
+  document.getElementById('mcqOptions').style.display = mcq ? 'block' : 'none';
+  document.getElementById('marksField').style.display = mcq ? 'none' : 'block';
+  document.getElementById('answerLabel').textContent = mcq
+    ? 'Correct answer (must exactly match one option)'
+    : 'Expected / model answer';
+});
+</script>
+{% endblock %}

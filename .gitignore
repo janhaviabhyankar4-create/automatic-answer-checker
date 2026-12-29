@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+answer_checker.db
+answer_checker.db-*
+
+static/uploads/*
+!static/uploads/.gitkeep

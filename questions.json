@@ -1,0 +1,322 @@
+[
+  {
+    "id": 1,
+    "category": "Programming Fundamentals",
+    "question": "What is programming? Explain the different types of programming languages.",
+    "answer": "Programming is the process of writing instructions that a computer executes to solve a problem. Programming languages are commonly classified as machine language, assembly language, and high-level languages. Machine language uses binary instructions, assembly uses mnemonic codes, and high-level languages such as Python, C, and Java are easier for humans to read and maintain.",
+    "marks": 5
+  },
+  {
+    "id": 2,
+    "category": "Programming Fundamentals",
+    "question": "Explain the difference between a compiler and an interpreter.",
+    "answer": "A compiler translates the source program into machine code before execution, often producing an executable file. An interpreter translates and executes instructions during runtime, usually one statement at a time. Compiled programs generally execute faster, while interpreted languages can be easier to test and debug.",
+    "marks": 5
+  },
+  {
+    "id": 3,
+    "category": "Programming Fundamentals",
+    "question": "What are variables and data types? Explain with examples.",
+    "answer": "A variable is a named memory location used to store a value that can change during program execution. A data type specifies the kind of value a variable can hold. Common types include integer for whole numbers, float for decimal numbers, character for a single character, string for text, and Boolean for true or false values.",
+    "marks": 5
+  },
+  {
+    "id": 4,
+    "category": "Programming Fundamentals",
+    "question": "Explain loops and conditional statements.",
+    "answer": "Conditional statements such as if, if-else, and switch select which block of code runs based on a condition. Loops repeat a block of code. Common loops are for, while, and do-while. They help reduce repeated code and control program flow.",
+    "marks": 5
+  },
+  {
+    "id": 5,
+    "category": "Programming Fundamentals",
+    "question": "What is object-oriented programming? Explain its main features.",
+    "answer": "Object-oriented programming is a programming approach based on objects that combine data and methods. Its main features are encapsulation, inheritance, polymorphism, and abstraction. These features help organize code, support reuse, and make software easier to maintain.",
+    "marks": 5
+  },
+  {
+    "id": 6,
+    "category": "Data Structures",
+    "question": "What is a data structure? Explain its different types.",
+    "answer": "A data structure is a way of organizing and storing data so it can be accessed and modified efficiently. Linear structures include arrays, linked lists, stacks, and queues. Non-linear structures include trees and graphs. Data structures are selected according to the operations an application needs.",
+    "marks": 5
+  },
+  {
+    "id": 7,
+    "category": "Data Structures",
+    "question": "Differentiate between stack and queue.",
+    "answer": "A stack follows Last In First Out (LIFO), so the most recently inserted item is removed first. Its common operations are push and pop. A queue follows First In First Out (FIFO), so the earliest inserted item is removed first. Its common operations are enqueue and dequeue.",
+    "marks": 5
+  },
+  {
+    "id": 8,
+    "category": "Data Structures",
+    "question": "Explain linked lists and their types.",
+    "answer": "A linked list is a collection of nodes where each node stores data and a link to another node. In a singly linked list each node points to the next node. In a doubly linked list nodes point to both previous and next nodes. A circular linked list connects the last node back to the first.",
+    "marks": 5
+  },
+  {
+    "id": 9,
+    "category": "Data Structures",
+    "question": "What is a binary search tree? Explain its operations.",
+    "answer": "A binary search tree is a binary tree in which values smaller than a node are stored in its left subtree and larger values in its right subtree. Main operations include insertion, searching, and deletion. In a balanced tree these operations typically take logarithmic time.",
+    "marks": 5
+  },
+  {
+    "id": 10,
+    "category": "Data Structures",
+    "question": "Explain sorting techniques with suitable examples.",
+    "answer": "Sorting arranges data in a particular order, usually ascending or descending. Bubble sort repeatedly swaps adjacent out-of-order elements. Selection sort repeatedly selects the smallest remaining element. Insertion sort inserts each element into its correct position in the sorted portion. Merge sort divides data and merges sorted parts.",
+    "marks": 5
+  },
+  {
+    "id": 11,
+    "category": "DBMS",
+    "question": "What is DBMS? Explain its advantages.",
+    "answer": "A Database Management System (DBMS) is software used to create, store, retrieve, update, and manage data in databases. It reduces data redundancy, supports data sharing, provides security, maintains data integrity, and offers backup and recovery facilities.",
+    "marks": 5
+  },
+  {
+    "id": 12,
+    "category": "DBMS",
+    "question": "Explain primary key and foreign key with examples.",
+    "answer": "A primary key uniquely identifies each record in a table and cannot contain duplicate or null values. A foreign key is a field that refers to a primary key in another or the same table. For example, StudentID may be the primary key in a Student table and a foreign key in an Exam table.",
+    "marks": 5
+  },
+  {
+    "id": 13,
+    "category": "DBMS",
+    "question": "What is normalization? Explain its different normal forms.",
+    "answer": "Normalization organizes database tables to reduce redundancy and prevent update anomalies. First Normal Form requires atomic values. Second Normal Form requires 1NF and no partial dependency on a candidate key. Third Normal Form requires 2NF and no transitive dependency on a candidate key.",
+    "marks": 5
+  },
+  {
+    "id": 14,
+    "category": "DBMS",
+    "question": "Differentiate between SQL and NoSQL databases.",
+    "answer": "SQL databases are relational and usually store structured data in tables with a predefined schema. They use SQL and commonly support relationships and transactions. NoSQL databases include document, key-value, column-family, and graph databases; they often provide flexible schemas for varied or large-scale data.",
+    "marks": 5
+  },
+  {
+    "id": 15,
+    "category": "DBMS",
+    "question": "Explain the ACID properties of database transactions.",
+    "answer": "ACID stands for Atomicity, Consistency, Isolation, and Durability. Atomicity means a transaction completes fully or not at all. Consistency preserves database rules. Isolation prevents concurrent transactions from interfering improperly. Durability ensures committed changes remain saved.",
+    "marks": 5
+  },
+  {
+    "id": 16,
+    "category": "Operating Systems",
+    "question": "What is an operating system? Explain its major functions.",
+    "answer": "An operating system is system software that manages computer hardware and provides services to applications. Its functions include process management, memory management, file management, device management, security, and providing a user interface.",
+    "marks": 5
+  },
+  {
+    "id": 17,
+    "category": "Operating Systems",
+    "question": "Explain the different types of operating systems.",
+    "answer": "Types include batch operating systems, time-sharing systems, distributed systems, network operating systems, real-time operating systems, and embedded operating systems. They differ in how they schedule tasks, share resources, and respond to users or external events.",
+    "marks": 5
+  },
+  {
+    "id": 18,
+    "category": "Operating Systems",
+    "question": "What is process management? Explain process states.",
+    "answer": "Process management is the operating system activity of creating, scheduling, and terminating processes and allocating resources to them. Common process states are new, ready, running, waiting or blocked, and terminated. A process moves between these states as it is scheduled and waits for events.",
+    "marks": 5
+  },
+  {
+    "id": 19,
+    "category": "Operating Systems",
+    "question": "Differentiate between process and thread.",
+    "answer": "A process is an independent program in execution with its own address space and resources. A thread is a smaller execution unit within a process. Threads in the same process share memory and resources, so communication is often faster, but synchronization is important.",
+    "marks": 5
+  },
+  {
+    "id": 20,
+    "category": "Operating Systems",
+    "question": "What is deadlock? Explain its necessary conditions.",
+    "answer": "Deadlock is a situation where a group of processes wait indefinitely for resources held by one another. The four necessary conditions are mutual exclusion, hold and wait, no preemption, and circular wait. Preventing at least one condition can prevent deadlock.",
+    "marks": 5
+  },
+  {
+    "id": 21,
+    "category": "Computer Networks",
+    "question": "What is a computer network? Explain its types.",
+    "answer": "A computer network connects devices so they can exchange data and share resources. Common types include PAN for personal devices, LAN for a limited area, MAN for a city-scale area, and WAN for large geographical areas.",
+    "marks": 5
+  },
+  {
+    "id": 22,
+    "category": "Computer Networks",
+    "question": "Explain the OSI reference model and its seven layers.",
+    "answer": "The OSI model has seven layers: Physical, Data Link, Network, Transport, Session, Presentation, and Application. They respectively handle bit transmission, frame delivery, routing, end-to-end transport, session control, data representation and encryption, and services for user applications.",
+    "marks": 5
+  },
+  {
+    "id": 23,
+    "category": "Computer Networks",
+    "question": "Differentiate between TCP and UDP.",
+    "answer": "TCP is connection-oriented and provides reliable, ordered delivery using acknowledgements and retransmission. UDP is connectionless and has lower overhead but does not guarantee delivery or order. TCP is used where reliability matters; UDP is useful for latency-sensitive applications.",
+    "marks": 5
+  },
+  {
+    "id": 24,
+    "category": "Computer Networks",
+    "question": "What is an IP address? Explain IPv4 and IPv6.",
+    "answer": "An IP address identifies a device interface on an IP network and helps route packets. IPv4 uses 32-bit addresses, commonly written in dotted decimal form. IPv6 uses 128-bit addresses, written in hexadecimal groups, and provides a much larger address space.",
+    "marks": 5
+  },
+  {
+    "id": 25,
+    "category": "Computer Networks",
+    "question": "Explain the working of DNS.",
+    "answer": "The Domain Name System translates human-readable domain names into IP addresses. A resolver checks available caches and, if needed, queries DNS servers such as root, top-level-domain, and authoritative servers. The returned address lets the client connect to the destination host.",
+    "marks": 5
+  },
+  {
+    "id": 26,
+    "category": "Web Development",
+    "question": "What is HTML? Explain the basic structure of an HTML document.",
+    "answer": "HTML is the markup language used to structure web page content. A basic document contains a doctype declaration, html element, head section with metadata and title, and body section containing visible content such as headings, paragraphs, images, and links.",
+    "marks": 5
+  },
+  {
+    "id": 27,
+    "category": "Web Development",
+    "question": "What is CSS? Explain its different types.",
+    "answer": "CSS controls the presentation and layout of HTML documents. Inline CSS is written in an element's style attribute. Internal CSS is written inside a style element in the document head. External CSS is stored in a separate file and linked to the HTML page.",
+    "marks": 5
+  },
+  {
+    "id": 28,
+    "category": "Web Development",
+    "question": "Differentiate between JavaScript and HTML.",
+    "answer": "HTML defines the structure and content of a web page using elements such as headings and forms. JavaScript is a programming language that adds behavior and interactivity, such as validating forms, responding to clicks, and updating page content dynamically.",
+    "marks": 5
+  },
+  {
+    "id": 29,
+    "category": "Web Development",
+    "question": "What is responsive web design? Explain its importance.",
+    "answer": "Responsive web design makes a website adapt to different screen sizes and devices. It commonly uses flexible layouts, responsive images, and CSS media queries. It improves usability on phones, tablets, and desktops and reduces the need for separate device-specific websites.",
+    "marks": 5
+  },
+  {
+    "id": 30,
+    "category": "Web Development",
+    "question": "Explain the difference between frontend and backend development.",
+    "answer": "Frontend development builds the part of an application users see and interact with, using technologies such as HTML, CSS, and JavaScript. Backend development handles server logic, authentication, databases, and APIs using technologies such as Python, Java, or Node.js.",
+    "marks": 5
+  },
+  {
+    "id": 31,
+    "category": "Cybersecurity",
+    "question": "What is cybersecurity? Explain its importance.",
+    "answer": "Cybersecurity is the practice of protecting systems, networks, applications, and data from unauthorized access, damage, or disruption. It helps maintain confidentiality, integrity, and availability, protects privacy, and reduces financial and operational risks.",
+    "marks": 5
+  },
+  {
+    "id": 32,
+    "category": "Cybersecurity",
+    "question": "What is encryption? Explain symmetric and asymmetric encryption.",
+    "answer": "Encryption converts readable data into ciphertext so unauthorized people cannot understand it. Symmetric encryption uses the same secret key to encrypt and decrypt data. Asymmetric encryption uses a public and private key pair, with different keys used for related cryptographic operations.",
+    "marks": 5
+  },
+  {
+    "id": 33,
+    "category": "Cybersecurity",
+    "question": "What is a firewall? Explain its functions.",
+    "answer": "A firewall is a security control that monitors and filters network traffic according to defined rules. It can allow legitimate communication, block unauthorized connections, segment networks, and log traffic. Firewalls may be software-based, hardware-based, or cloud-based.",
+    "marks": 5
+  },
+  {
+    "id": 34,
+    "category": "Cybersecurity",
+    "question": "What is phishing? Explain how it can be prevented.",
+    "answer": "Phishing is a social engineering attack in which an attacker impersonates a trusted source to trick people into revealing information or taking unsafe actions. Prevention includes checking sender details and URLs, avoiding unexpected attachments, using multifactor authentication, and reporting suspicious messages.",
+    "marks": 5
+  },
+  {
+    "id": 35,
+    "category": "Cybersecurity",
+    "question": "Explain authentication and authorization.",
+    "answer": "Authentication verifies the identity of a user, for example through a password or multifactor authentication. Authorization determines what an authenticated user is allowed to access or do. Authentication answers who the user is; authorization defines their permissions.",
+    "marks": 5
+  },
+  {
+    "id": 36,
+    "category": "AI and Machine Learning",
+    "question": "What is Artificial Intelligence? Explain its applications.",
+    "answer": "Artificial Intelligence is a field of computing focused on building systems that perform tasks associated with human intelligence, such as learning, reasoning, perception, and language understanding. Applications include recommendation systems, speech assistants, medical image support, and route planning.",
+    "marks": 5
+  },
+  {
+    "id": 37,
+    "category": "AI and Machine Learning",
+    "question": "Differentiate between Artificial Intelligence, Machine Learning and Deep Learning.",
+    "answer": "Artificial Intelligence is the broad field of creating systems that perform intelligent tasks. Machine Learning is a subset of AI in which systems learn patterns from data. Deep Learning is a subset of machine learning that uses multi-layer neural networks to learn complex patterns.",
+    "marks": 5
+  },
+  {
+    "id": 38,
+    "category": "AI and Machine Learning",
+    "question": "What is supervised learning? Explain with examples.",
+    "answer": "Supervised learning trains a model using labelled examples where each input has a known target output. The model learns a mapping and predicts outputs for new inputs. Examples include email spam classification and predicting house prices from historical data.",
+    "marks": 5
+  },
+  {
+    "id": 39,
+    "category": "AI and Machine Learning",
+    "question": "What is natural language processing (NLP)?",
+    "answer": "Natural Language Processing is a field of AI that enables computers to process and work with human language. Tasks include text classification, translation, sentiment analysis, summarization, speech recognition, and question answering.",
+    "marks": 5
+  },
+  {
+    "id": 40,
+    "category": "AI and Machine Learning",
+    "question": "Explain the difference between classification and regression.",
+    "answer": "Classification predicts a category or class, such as spam or not spam. Regression predicts a continuous numerical value, such as a temperature or house price. Both are common supervised machine learning tasks.",
+    "marks": 5
+  },
+  {
+    "id": 41,
+    "category": "Programming Fundamentals",
+    "question": "Which keyword defines a function in Python?",
+    "answer": "def",
+    "marks": 2,
+    "options": ["def", "function", "class", "method"]
+  },
+  {
+    "id": 42,
+    "category": "Data Structures",
+    "question": "Which data structure follows LIFO?",
+    "answer": "Stack",
+    "marks": 2,
+    "options": ["Queue", "Stack", "Array", "Tree"]
+  },
+  {
+    "id": 43,
+    "category": "DBMS",
+    "question": "Which key uniquely identifies a table record?",
+    "answer": "Primary",
+    "marks": 2,
+    "options": ["Foreign", "Primary", "Index", "Unique"]
+  },
+  {
+    "id": 44,
+    "category": "Operating Systems",
+    "question": "Which protocol retrieves an internet webpage?",
+    "answer": "HTTP",
+    "marks": 2,
+    "options": ["HTTP", "SMTP", "FTP", "DNS"]
+  },
+  {
+    "id": 45,
+    "category": "Web Development",
+    "question": "Which language provides structure to a webpage?",
+    "answer": "HTML",
+    "marks": 2,
+    "options": ["HTML", "CSS", "JavaScript", "SQL"]
+  }
+]
